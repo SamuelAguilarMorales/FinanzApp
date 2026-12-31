@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Mis Finanzas — Samuel Aguilar</title>
+
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mis Finanzas" />
+  <link rel="icon" type="image/png" href="./Icon.png" />
+  <link rel="apple-touch-icon" href="./Icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg-outer: #f1f5f9;
+      --bg-shell: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html.dark-theme {
+      --bg-outer: #060b16;
+      --bg-shell: #0b1220;
+      --bg-surface: #111b2e;
+      --bg-muted: #18253d;
+      --bg-subtle: #0f1829;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: #22324d;
+      --border-subtle: #1b2840;
+      --nav-bg: rgba(11, 18, 32, 0.95);
+    }
+
+    html, body {
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      background-color: var(--bg-shell);
+      border-color: var(--border-soft);
+    }
+
+    html.dark-theme .bg-white,
+    html.dark-theme .bg-white\/95 {
+      background-color: var(--bg-surface) !important;
+    }
+
+    html.dark-theme .bg-slate-50,
+    html.dark-theme .bg-slate-50\/95 {
+      background-color: var(--bg-subtle) !important;
+    }
+
+    html.dark-theme .bg-slate-100 {
+      background-color: var(--bg-muted) !important;
+    }
+
+    html.dark-theme .bg-indigo-50 {
+      background-color: rgba(99, 102, 241, 0.18) !important;
+    }
+
+    html.dark-theme .text-indigo-600,
+    html.dark-theme .text-indigo-700 {
+      color: #a5b4fc !important;
+    }
+
+    html.dark-theme .text-slate-900,
+    html.dark-theme .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+
+    html.dark-theme .text-slate-700,
+    html.dark-theme .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+
+    html.dark-theme .text-slate-500,
+    html.dark-theme .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    html.dark-theme .border-slate-200,
+    html.dark-theme .border-slate-100,
+    html.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-soft) !important;
+    }
+
+    html.dark-theme input,
+    html.dark-theme select {
+      background-color: #0e1728 !important;
+      color: #f1f5f9 !important;
+      border-color: #293b5c !important;
+    }
+
+    html.dark-theme .border-4.border-\[\#f8fafc\] {
+      border-color: var(--bg-shell) !important;
+    }
+
+    html.dark-theme .edit-profile-btn {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      color: #0f172a !important;
+      border-color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    html.dark-theme .wallet-card .bg-white\/15 {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    html.dark-theme .wallet-card .text-white {
+      color: #ffffff !important;
+    }
+
+    .bottom-nav-bar {
+      background-color: var(--nav-bg);
+      border-color: var(--border-soft);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .wallet-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wallet-card:active { transform: scale(0.98); }
+    .wallet-card::before {
+      content: '';
+      position: absolute;
+      top: -42%;
+      right: -18%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.13);
+      pointer-events: none;
+    }
+    .wallet-card::after {
+      content: '';
+      position: absolute;
+      bottom: -48%;
+      left: -12%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .sheet-animate { animation: slideUp 0.22s ease-out forwards; }
+    .view-animate { animation: fadeIn 0.2s ease-out forwards; }
+
+    .pb-nav { padding-bottom: calc(92px + var(--safe-bottom)); }
+    .bottom-nav-safe { padding-bottom: calc(10px + var(--safe-bottom)); }
+
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-3d-wrapper { perspective: 1000px; }
+
+    .tx-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .tx-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <div class="app-shell w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen md:shadow-xl md:border-x relative pb-nav">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: INICIO                                                     -->
+    <!-- =================================================================== -->
+    <main id="view-home" class="view-animate space-y-5">
+      <header class="bg-white border-b border-slate-200 shadow-sm overflow-hidden rounded-b-[12px]">
+        <div class="relative h-44 sm:h-56 w-full bg-slate-200 overflow-hidden rounded-b-[5px]">
+          <img
+            id="bannerImg"
+            src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1600&q=80"
+            onerror="this.src='https://placehold.co/1200x360/4f46e5/ffffff?text=Mis+Finanzas'"
+            alt="Portada de perfil"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+          <button
+            onclick="openProfileModal()"
+            class="edit-profile-btn absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-slate-800 text-xs font-semibold shadow-sm backdrop-blur-sm border border-white/60 cursor-pointer"
+          >
+            <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+            <span>Editar perfil</span>
+          </button>
+        </div>
+
+        <div class="px-4 sm:px-6 pb-4 pt-3 flex items-end justify-between gap-3">
+          <div class="flex items-end gap-3.5 min-w-0">
+            <div class="relative -mt-14 shrink-0">
+              <img
+                id="pfpImg"
+                src="https://ui-avatars.com/api/?name=Tu+Nombre&background=4f46e5&color=fff&size=256&bold=true"
+                onerror="this.src='https://placehold.co/200x200/4f46e5/ffffff?text=TN'"
+                alt="Foto de perfil"
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-white shadow-md bg-white"
+              />
+              <button
+                onclick="openProfileModal()"
+                class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-white shadow flex items-center justify-center cursor-pointer"
+                title="Cambiar foto"
+              >
+                <i class="fa-solid fa-camera text-[10px]"></i>
+              </button>
+            </div>
+            <div class="pb-0.5 min-w-0">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                <i id="greetingIcon" class="fa-solid fa-sun text-amber-500"></i>
+                <span id="greetingText">Buenos días,</span>
+              </div>
+              <h1 id="profileNameDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">
+                Tu Nombre
+              </h1>
+              <p id="currentDateLabel" class="text-xs text-slate-500 font-medium capitalize mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              onclick="toggleThemeMode()"
+              class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+              title="Cambiar tema claro/oscuro"
+            >
+              <i id="headerThemeIcon" class="fa-solid fa-moon"></i>
+            </button>
+            <button
+              onclick="switchTab('settings')"
+              class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+              title="Ajustes y gráficas"
+            >
+              <i class="fa-solid fa-chart-pie"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="tempImageNotice" class="hidden px-4 py-2 bg-amber-50 border-t border-amber-200/70 text-amber-800 text-[11px] flex items-center gap-2">
+          <i class="fa-solid fa-circle-info shrink-0"></i>
+          <span>Imagen local comprimida lista para guardarse al pulsar Guardar.</span>
+        </div>
+      </header>
+
+      <div class="px-4 sm:px-6 space-y-5">
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 tilt-3d-wrapper">
+          <div class="tilt-3d rounded-3xl text-white p-5 shadow-lg shadow-blue-900/20 relative overflow-hidden flex flex-col justify-between" style="background: linear-gradient(135deg, #0b4f8c 0%, #1d7ed6 100%);">
+            <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-50">Patrimonio Neto Global</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">
+                  <i class="fa-solid fa-scale-balanced"></i> MXN
+                </span>
+              </div>
+
+              <h2 id="kpiNetWorth" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 tabular-nums">$0.00</h2>
+
+              <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+                <div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2.5 border border-white/25">
+                  <div class="flex items-center gap-1 text-[10px] text-emerald-100 font-semibold">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Activos
+                  </div>
+                  <p id="kpiTotalAssets" class="text-sm font-extrabold mt-0.5 tabular-nums truncate">$0.00</p>
+                  <p class="text-[9px] text-sky-50/90 mt-0.5">Débito + Ahorros</p>
+                </div>
+                <div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2.5 border border-white/25">
+                  <div class="flex items-center gap-1 text-[10px] text-rose-100 font-semibold">
+                    <i class="fa-solid fa-arrow-trend-down"></i> Pasivos globales
+                  </div>
+                  <p id="kpiTotalLiabilities" class="text-sm font-extrabold mt-0.5 tabular-nums truncate">$0.00</p>
+                  <p class="text-[9px] text-sky-50/90 mt-0.5">Todas TDC + Préstamos</p>
+                </div>
+              </div>
+
+              <div class="mt-3.5 space-y-1">
+                <div class="flex items-center justify-between text-[10px] font-semibold text-sky-50">
+                  <span id="assetsRatioLabel">Activos: 0%</span>
+                  <span id="liabilitiesRatioLabel">Pasivos: 0%</span>
+                </div>
+                <div class="w-full h-2 bg-white/25 rounded-full overflow-hidden flex">
+                  <div id="assetsRatioBar" class="h-full bg-emerald-300 transition-all duration-500" style="width: 50%;"></div>
+                  <div id="liabilitiesRatioBar" class="h-full bg-rose-300 transition-all duration-500" style="width: 50%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="nextPaymentCard" onclick="handleNextPaymentCardClick()" class="tilt-3d rounded-3xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between relative overflow-hidden cursor-pointer hover:border-sky-300 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pago Próximo</span>
+                <h3 id="nextPayAccountName" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">Sin pagos pendientes</h3>
+              </div>
+              <span id="nextPayDaysBadge" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600">
+                Al día
+              </span>
+            </div>
+
+            <div class="my-3">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Balance tras pago (Activos - Cuota)</p>
+              <p id="nextPayDiffValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-emerald-600 mt-0.5">$0.00</p>
+              <p id="nextPayStatusHint" class="text-[11px] font-medium text-slate-500 mt-1">
+                Calculando fecha límite más cercana...
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+              <div>
+                <p class="text-[10px] text-slate-400 font-semibold uppercase">Pago estimado</p>
+                <p id="nextPayAmount" class="font-extrabold text-slate-900 tabular-nums">$0.00</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] text-slate-400 font-semibold uppercase">Fecha límite</p>
+                <p id="nextPayDateLabel" class="font-bold text-slate-700">--</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Ingresos</p>
+            <p id="kpiMonthIncome" class="text-sm sm:text-base font-extrabold text-emerald-600 tabular-nums truncate mt-0.5">$0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+            <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-arrow-up text-xs"></i>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Egresos</p>
+            <p id="kpiMonthExpense" class="text-sm sm:text-base font-extrabold text-rose-600 tabular-nums truncate mt-0.5">$0</p>
+          </div>
+          <div onclick="goToPlansForAccount('all')" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm cursor-pointer hover:border-indigo-300 transition">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-calendar-check text-xs"></i>
+            </div>
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Cuotas mes</p>
+            <p id="kpiMonthlyObligations" class="text-sm sm:text-base font-extrabold text-indigo-700 tabular-nums truncate mt-0.5">$0</p>
+          </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Mis Cuentas</h3>
+            <button onclick="switchTab('accounts')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">
+              Ver todas <i class="fa-solid fa-chevron-right text-[10px] ml-0.5"></i>
+            </button>
+          </div>
+          <div id="homeAccountsCarousel" class="tilt-3d-wrapper flex gap-3 overflow-x-auto no-scrollbar pb-1 snap-x"></div>
+        </section>
+
+        <section id="transactionsSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Movimientos</h3>
+                <p id="filteredSummaryBadge" class="text-[11px] text-slate-500">Mostrando 0 registros</p>
+              </div>
+              <button onclick="openTransactionModal('EXPENSE')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold cursor-pointer">
+                <i class="fa-solid fa-plus text-[10px]"></i> Registrar
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="col-span-2 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="filterSearch" type="text" placeholder="Buscar concepto, cuenta o categoría..." oninput="renderTransactions()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-indigo-500" />
+              </div>
+              <select id="filterTxType" onchange="renderTransactions()" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none cursor-pointer">
+                <option value="all">Todos los tipos</option>
+                <option value="EXPENSE">Solo Gastos</option>
+                <option value="INCOME">Solo Ingresos</option>
+                <option value="TRANSFER">Solo Transferencias</option>
+              </select>
+              <select id="filterAccount" onchange="renderTransactions()" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none cursor-pointer">
+                <option value="all">Todas las cuentas</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <select id="filterCategory" onchange="renderTransactions()" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium outline-none cursor-pointer shrink-0">
+                <option value="all">Todas categorías</option>
+              </select>
+              <select id="filterMode" onchange="renderTransactions()" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium outline-none cursor-pointer shrink-0">
+                <option value="all">Todas modalidades</option>
+                <option value="UNICA">1 Exhibición</option>
+                <option value="MSI">MSI</option>
+                <option value="MCI">MCI</option>
+              </select>
+              <button onclick="clearFilters()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold shrink-0 cursor-pointer">
+                <i class="fa-solid fa-filter-circle-xmark mr-1"></i>Limpiar
+              </button>
+            </div>
+          </div>
+
+          <div id="transactionsList" class="divide-y divide-slate-100"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: CUENTAS                                                    -->
+    <!-- =================================================================== -->
+    <main id="view-accounts" class="hidden view-animate px-4 sm:px-6 pt-5 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Mis Cuentas</h2>
+          <p class="text-xs text-slate-500">Saldos globales; TDC en negativo</p>
+        </div>
+        <button onclick="openAccountModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm cursor-pointer">
+          <i class="fa-solid fa-plus"></i> Nueva cuenta
+        </button>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setAccountTabFilter('all')" data-acctab="all" class="acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shrink-0 cursor-pointer">Todas</button>
+        <button onclick="setAccountTabFilter('CREDIT')" data-acctab="CREDIT" class="acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0 cursor-pointer">Crédito (TDC)</button>
+        <button onclick="setAccountTabFilter('DEBIT')" data-acctab="DEBIT" class="acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0 cursor-pointer">Débito</button>
+        <button onclick="setAccountTabFilter('LOAN')" data-acctab="LOAN" class="acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0 cursor-pointer">Préstamos</button>
+        <button onclick="setAccountTabFilter('SAVINGS')" data-acctab="SAVINGS" class="acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0 cursor-pointer">Ahorros / Efectivo</button>
+      </div>
+
+      <div id="accountsContainer" class="space-y-6"></div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 3: COMPROMISOS Y PLAZOS                                       -->
+    <!-- =================================================================== -->
+    <main id="view-plans" class="hidden view-animate px-4 sm:px-6 pt-5 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Compromisos y Plazos</h2>
+          <p class="text-xs text-slate-500">1 exhibición, MSI, MCI y préstamos de tus tarjetas</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Pago mensual fijo</p>
+          <p id="plansMonthlySum" class="text-xl font-extrabold text-indigo-700 mt-1 tabular-nums">$0.00</p>
+          <p id="plansActiveCount" class="text-[11px] text-slate-500 mt-0.5">0 compromisos activos</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Saldo total por liquidar</p>
+          <p id="plansRemainingSum" class="text-xl font-extrabold text-rose-600 mt-1 tabular-nums">$0.00</p>
+          <p id="plansNextFreeLabel" class="text-[11px] text-emerald-600 font-medium mt-0.5">Sin deudas activas</p>
+        </div>
+      </div>
+
+      <div id="plansFilterChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="plansList" class="space-y-3"></div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4: MÁS / ANALÍTICA, CATEGORÍAS Y RESPALDO                     -->
+    <!-- =================================================================== -->
+    <main id="view-settings" class="hidden view-animate px-4 sm:px-6 pt-5 space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">Analítica y Ajustes</h2>
+        <p class="text-xs text-slate-500">Apariencia, gráficos, gestor de categorías y respaldos JSON</p>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Apariencia</h3>
+          <p class="text-[11px] text-slate-500">Elige entre fondo claro u oscuro</p>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button id="themeBtnLight" onclick="setThemeMode('light')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition">
+            <i class="fa-solid fa-sun mr-1"></i>Claro
+          </button>
+          <button id="themeBtnDark" onclick="setThemeMode('dark')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition">
+            <i class="fa-solid fa-moon mr-1"></i>Oscuro
+          </button>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Gastos por Categoría</h3>
+          <p class="text-[11px] text-slate-500 mb-3">Distribución total de tus egresos</p>
+          <div class="relative h-52 w-full"><canvas id="chartByCategory"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Cuotas Mensuales por Tipo</h3>
+          <p class="text-[11px] text-slate-500 mb-3">MSI vs MCI vs 1 Ex. vs Préstamos</p>
+          <div class="relative h-52 w-full"><canvas id="chartByType"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm md:col-span-2">
+          <h3 class="text-sm font-bold text-slate-900">Comparativa: Activos vs Pasivos</h3>
+          <p class="text-[11px] text-slate-500 mb-3">Balance global por tipo de cuenta (MXN)</p>
+          <div class="relative h-52 w-full"><canvas id="chartAssetsLiabilities"></canvas></div>
+        </div>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-tags text-indigo-600"></i> Categorías Personalizables
+            </h3>
+            <p class="text-[11px] text-slate-500">Crea, edita o borra categorías de gastos e ingresos</p>
+          </div>
+          <button onclick="openCategoryModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i>Nueva
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600 mb-2">Categorías de Gastos</p>
+            <div id="expenseCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2">Categorías de Ingresos</p>
+            <div id="incomeCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">Respaldo y Configuración</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="exportJSON()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-download text-indigo-600"></i> Exportar JSON
+          </button>
+          <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-upload text-emerald-600"></i> Importar JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button onclick="confirmResetModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-rotate-left"></i> Reiniciar datos
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA                                   -->
+    <!-- =================================================================== -->
+    <nav class="bottom-nav-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-3xl lg:max-w-5xl backdrop-blur-md border-t z-40 bottom-nav-safe px-2 pt-1.5 shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.1)]">
+      <div class="grid grid-cols-5 items-end text-center">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 text-indigo-600 cursor-pointer">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[10px] font-bold">Inicio</span>
+        </button>
+
+        <button onclick="switchTab('accounts')" data-tab="accounts" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 cursor-pointer">
+          <i class="fa-solid fa-wallet text-lg"></i>
+          <span class="text-[10px] font-bold">Cuentas</span>
+        </button>
+
+        <div class="flex flex-col items-center -mt-6">
+          <button
+            onclick="openTransactionModal('EXPENSE')"
+            class="w-14 h-14 rounded-2xl text-white shadow-lg shadow-sky-400/50 border-4 border-[#f8fafc] flex items-center justify-center active:scale-95 transition cursor-pointer"
+            style="background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);"
+            title="Nuevo gasto, ingreso o transferencia"
+          >
+            <i class="fa-solid fa-plus text-xl"></i>
+          </button>
+          <span class="text-[10px] font-bold text-slate-500 mt-0.5">Nuevo</span>
+        </div>
+
+        <button onclick="switchTab('plans')" data-tab="plans" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 cursor-pointer">
+          <i class="fa-solid fa-calendar-days text-lg"></i>
+          <span class="text-[10px] font-bold">Plazos</span>
+        </button>
+
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 cursor-pointer">
+          <i class="fa-solid fa-grip text-lg"></i>
+          <span class="text-[10px] font-bold">Más</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: EDITAR PERFIL                                                -->
+  <!-- ===================================================================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg overflow-hidden sheet-animate max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 class="text-base font-bold text-slate-900">Editar Perfil</h3>
+        <button onclick="closeModal('profileModal')" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="p-5 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nombre</label>
+          <input id="profileNameInput" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold uppercase text-slate-500">Foto de perfil (PFP)</label>
+          <input id="pfpUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            <i class="fa-solid fa-folder-open"></i> Seleccionar desde celular/PC
+            <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'pfp')" />
+          </label>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold uppercase text-slate-500">Portada / Banner</label>
+          <input id="bannerUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            <i class="fa-solid fa-image"></i> Seleccionar banner
+            <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'banner')" />
+          </label>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('profileModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold cursor-pointer">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: AGREGAR / EDITAR CUENTA                                      -->
+  <!-- ===================================================================== -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg overflow-hidden sheet-animate max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="accountModalTitle" class="text-base font-bold text-slate-900">Nueva Cuenta</h3>
+        <button onclick="closeModal('accountModal')" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveAccount(event)" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="accIdInput" />
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Tipo de cuenta</label>
+          <select id="accTypeInput" onchange="toggleAccountFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold outline-none cursor-pointer">
+            <option value="CREDIT">💳 Tarjeta de Crédito (TDC)</option>
+            <option value="DEBIT">🏦 Cuenta de Débito</option>
+            <option value="LOAN">📄 Préstamo Personal / Crédito</option>
+            <option value="SAVINGS">🐷 Ahorros / Alcancía / Efectivo</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nombre</label>
+            <input id="accNameInput" type="text" required placeholder="Ej. BBVA Azul, Efectivo" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Banco / Institución</label>
+            <input id="accInstitutionInput" type="text" placeholder="Ej. BBVA, Nu, Casa" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div id="accCreditFields" class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Límite</label>
+            <input id="accLimitInput" type="number" step="0.01" min="0" placeholder="35000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Día corte</label>
+            <input id="accCutoffInput" type="number" min="1" max="31" value="15" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Día pago</label>
+            <input id="accPaydayInput" type="number" min="1" max="31" value="5" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none" />
+          </div>
+        </div>
+
+        <div id="accBalanceFields" class="hidden grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Saldo actual (MXN)</label>
+            <input id="accBalanceInput" type="number" step="0.01" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none" />
+          </div>
+          <div id="accGoalWrap" class="hidden">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Meta ahorro (opcional)</label>
+            <input id="accGoalInput" type="number" step="0.01" min="0" placeholder="10000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm outline-none" />
+          </div>
+        </div>
+
+        <div id="accLoanFields" class="hidden space-y-3 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/70">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-amber-900 mb-1">Monto total préstamo</label>
+              <input id="accLoanAmountInput" type="number" step="0.01" min="0" placeholder="50000" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-amber-900 mb-1">Tasa mensual (%)</label>
+              <input id="accLoanRateInput" type="number" step="0.01" min="0" value="1.5" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-amber-900 mb-1">Meses totales</label>
+              <input id="accLoanMonthsInput" type="number" min="1" value="12" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-amber-900 mb-1">Ya pagados</label>
+              <input id="accLoanPaidInput" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-amber-900 mb-1">Día de pago</label>
+              <input id="accLoanPaydayInput" type="number" min="1" max="31" value="15" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-2">Estilo / Color</label>
+          <div id="gradientPicker" class="grid grid-cols-6 gap-2"></div>
+          <input type="hidden" id="accGradientInput" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('accountModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer">Guardar cuenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: REGISTRAR / EDITAR MOVIMIENTO (GASTO, INGRESO, TRANSF)      -->
+  <!-- ===================================================================== -->
+  <div id="txModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg overflow-hidden sheet-animate max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="txModalTitle" class="text-base font-bold text-slate-900">Nuevo Movimiento</h3>
+        <button onclick="closeModal('txModal')" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form onsubmit="saveTransaction(event)" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="txIdInput" />
+
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
+          <button type="button" id="btnTxExpense" onclick="setTxType('EXPENSE')" class="py-2 rounded-xl text-[11px] font-bold bg-rose-600 text-white shadow-sm cursor-pointer">
+            <i class="fa-solid fa-arrow-up mr-0.5"></i> Gasto
+          </button>
+          <button type="button" id="btnTxIncome" onclick="setTxType('INCOME')" class="py-2 rounded-xl text-[11px] font-bold text-slate-600 cursor-pointer">
+            <i class="fa-solid fa-arrow-down mr-0.5"></i> Ingreso
+          </button>
+          <button type="button" id="btnTxTransfer" onclick="setTxType('TRANSFER')" class="py-2 rounded-xl text-[11px] font-bold text-slate-600 cursor-pointer">
+            <i class="fa-solid fa-right-left mr-0.5"></i> Transf.
+          </button>
+        </div>
+        <input type="hidden" id="txTypeInput" value="EXPENSE" />
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Descripción / Concepto</label>
+          <input id="txDescInput" type="text" required placeholder="Ej. Despensa, Quincena, Transferencia..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="txAccountLabel" class="block text-xs font-semibold uppercase text-slate-500 mb-1">Cuenta</label>
+            <select id="txAccountInput" required onchange="toggleTxModeVisibility(); updateTxPreview();" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none cursor-pointer"></select>
+          </div>
+          <div id="txCategoryWrap">
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Categoría</label>
+            <select id="txCategoryInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none cursor-pointer"></select>
+          </div>
+          <div id="txToAccountWrap" class="hidden">
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Cuenta destino</label>
+            <select id="txToAccountInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none cursor-pointer"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Monto (MXN)</label>
+            <input id="txAmountInput" type="number" step="0.01" min="0.01" required oninput="updateTxPreview()" placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Fecha</label>
+            <input id="txDateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div id="txModeSection" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Modalidad de pago</label>
+            <select id="txModeInput" onchange="toggleTxModeFields(); updateTxPreview();" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none cursor-pointer">
+              <option value="UNICA">Una sola exhibición (1 pago)</option>
+              <option value="MSI">MSI (Meses Sin Intereses)</option>
+              <option value="MCI">MCI (Meses Con Intereses)</option>
+            </select>
+          </div>
+
+          <div id="txMsiFields" class="hidden grid grid-cols-2 gap-3 bg-indigo-50/70 p-3 rounded-xl border border-indigo-100">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-indigo-800 mb-1">Plazo (MSI)</label>
+              <select id="txMsiMonthsInput" onchange="updateTxPreview()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-sm outline-none">
+                <option value="3">3 meses</option>
+                <option value="4">4 meses</option>
+                <option value="6">6 meses</option>
+                <option value="9">9 meses</option>
+                <option value="12" selected>12 meses</option>
+                <option value="15">15 meses</option>
+                <option value="18">18 meses</option>
+                <option value="24">24 meses</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-indigo-800 mb-1">Meses pagados</label>
+              <input id="txMsiPaidInput" type="number" min="0" value="0" oninput="updateTxPreview()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-sm outline-none" />
+            </div>
+          </div>
+
+          <div id="txMciFields" class="hidden grid grid-cols-3 gap-2 bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-amber-800 mb-1">Meses</label>
+              <input id="txMciMonthsInput" type="number" min="2" max="60" value="12" oninput="updateTxPreview()" class="w-full px-2.5 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-amber-800 mb-1">Tasa %/mes</label>
+              <input id="txMciRateInput" type="number" step="0.01" min="0" value="2.5" oninput="updateTxPreview()" class="w-full px-2.5 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold uppercase text-amber-800 mb-1">Pagados</label>
+              <input id="txMciPaidInput" type="number" min="0" value="0" oninput="updateTxPreview()" class="w-full px-2.5 py-2 rounded-xl border border-amber-200 bg-white text-sm outline-none" />
+            </div>
+          </div>
+
+          <div id="txUnicaPaidWrap" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="txUnicaPaidInput" type="checkbox" onchange="updateTxPreview()" class="w-4 h-4 accent-indigo-600 rounded" />
+            <label for="txUnicaPaidInput" class="text-xs font-medium text-slate-700 cursor-pointer">Marcar como pagado (para TDC)</label>
+          </div>
+        </div>
+
+        <div id="txPreviewBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-semibold uppercase text-slate-500">Cuota mensual</p>
+            <p id="txPreviewMonthly" class="text-base font-extrabold text-indigo-700 tabular-nums">$0.00</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-semibold uppercase text-slate-500">Total / Restante</p>
+            <p id="txPreviewRemaining" class="text-xs font-bold text-slate-800 tabular-nums">$0.00 / $0.00</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('txModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold cursor-pointer">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: GESTOR DE CATEGORÍA                                          -->
+  <!-- ===================================================================== -->
+  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md overflow-hidden sheet-animate max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="categoryModalTitle" class="text-base font-bold text-slate-900">Nueva Categoría</h3>
+        <button onclick="closeModal('categoryModal')" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveCategory(event)" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="catIdInput" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nombre</label>
+            <input id="catNameInput" type="text" required placeholder="Ej. Mascotas, Bonos" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Tipo</label>
+            <select id="catTypeInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none cursor-pointer">
+              <option value="EXPENSE">Gasto</option>
+              <option value="INCOME">Ingreso</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-2">Color</label>
+          <div id="catColorPicker" class="flex flex-wrap gap-2"></div>
+          <input type="hidden" id="catColorInput" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label class="block text-xs font-semibold uppercase text-slate-500">Icono</label>
+            <input id="catIconSearch" type="text" placeholder="Buscar icono..." oninput="renderCatIconPicker()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] outline-none w-36" />
+          </div>
+          <div id="catIconPicker" class="grid grid-cols-6 gap-2 max-h-48 overflow-y-auto p-1.5 bg-slate-50 rounded-xl border border-slate-200"></div>
+          <input type="hidden" id="catIconInput" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('categoryModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold cursor-pointer">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CONFIRMACIÓN -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-5 sheet-animate">
+      <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+      </div>
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">¿Confirmar?</h3>
+      <p id="confirmMessage" class="text-xs text-slate-500 mt-1 leading-relaxed"></p>
+      <div id="confirmButtons" class="flex items-center justify-end gap-2 mt-5"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'mis_finanzas_pwa_samuel_v2';
+    const THEME_KEY = 'mis_finanzas_theme_mode';
+
+    const CARD_GRADIENTS = [
+      { id: 'bbva', name: 'Azul', css: 'linear-gradient(135deg, #0b4f8c 0%, #1d7ed6 100%)', hex: '#1d7ed6' },
+      { id: 'nu', name: 'Morado', css: 'linear-gradient(135deg, #6d28d9 0%, #a855f7 100%)', hex: '#9333ea' },
+      { id: 'santander', name: 'Rojo', css: 'linear-gradient(135deg, #991b1b 0%, #ef4444 100%)', hex: '#dc2626' },
+      { id: 'obsidian', name: 'Platino', css: 'linear-gradient(135deg, #0f172a 0%, #334155 100%)', hex: '#0f172a' },
+      { id: 'emerald', name: 'Esmeralda', css: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)', hex: '#059669' },
+      { id: 'sunset', name: 'Ámbar', css: 'linear-gradient(135deg, #92400e 0%, #f59e0b 100%)', hex: '#d97706' }
+    ];
+
+    const CAT_COLORS = [
+      '#0ea5e9', '#0284c7', '#2563eb', '#4f46e5', '#7c3aed', '#9333ea',
+      '#c026d3', '#db2777', '#e11d48', '#dc2626', '#ea580c', '#d97706',
+      '#ca8a04', '#65a30d', '#16a34a', '#059669', '#0d9488', '#475569',
+      '#334155', '#1e293b'
+    ];
+
+    const CAT_ICONS = [
+      'fa-utensils', 'fa-mug-hot', 'fa-burger', 'fa-pizza-slice', 'fa-wine-glass', 'fa-cart-shopping',
+      'fa-basket-shopping', 'fa-gas-pump', 'fa-car', 'fa-taxi', 'fa-bus', 'fa-train-subway',
+      'fa-motorcycle', 'fa-bicycle', 'fa-house', 'fa-building', 'fa-key', 'fa-bolt',
+      'fa-droplet', 'fa-fire-flame-curved', 'fa-wifi', 'fa-mobile-screen', 'fa-tv', 'fa-heart-pulse',
+      'fa-pills', 'fa-stethoscope', 'fa-tooth', 'fa-dumbbell', 'fa-shirt', 'fa-shoe-prints',
+      'fa-glasses', 'fa-laptop', 'fa-desktop', 'fa-headphones', 'fa-camera', 'fa-gamepad',
+      'fa-film', 'fa-music', 'fa-book', 'fa-plane', 'fa-suitcase-rolling', 'fa-hotel',
+      'fa-umbrella-beach', 'fa-paw', 'fa-dog', 'fa-cat', 'fa-graduation-cap', 'fa-gift',
+      'fa-wrench', 'fa-hammer', 'fa-scissors', 'fa-baby', 'fa-ring', 'fa-bag-shopping',
+      'fa-repeat', 'fa-receipt', 'fa-file-invoice', 'fa-briefcase', 'fa-money-bill-wave', 'fa-coins',
+      'fa-piggy-bank', 'fa-vault', 'fa-chart-line', 'fa-arrow-trend-up', 'fa-award', 'fa-medal',
+      'fa-store', 'fa-handshake', 'fa-scale-balanced', 'fa-shield-halved', 'fa-sparkles', 'fa-right-left'
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: 'Tu Nombre',
+      pfpUrl: 'https://ui-avatars.com/api/?name=Tu+Nombre&background=4f46e5&color=fff&size=256&bold=true',
+      bannerUrl: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1600&q=80'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_super', name: 'Supermercado', type: 'EXPENSE', icon: 'fa-cart-shopping', color: '#059669' },
+      { id: 'cat_tech', name: 'Tecnología', type: 'EXPENSE', icon: 'fa-laptop', color: '#4f46e5' },
+      { id: 'cat_food', name: 'Restaurantes', type: 'EXPENSE', icon: 'fa-utensils', color: '#d97706' },
+      { id: 'cat_subs', name: 'Suscripciones', type: 'EXPENSE', icon: 'fa-repeat', color: '#9333ea' },
+      { id: 'cat_travel', name: 'Viajes', type: 'EXPENSE', icon: 'fa-plane', color: '#0284c7' },
+      { id: 'cat_health', name: 'Salud', type: 'EXPENSE', icon: 'fa-heart-pulse', color: '#e11d48' },
+      { id: 'cat_trans', name: 'Transporte', type: 'EXPENSE', icon: 'fa-car', color: '#475569' },
+      { id: 'cat_other', name: 'Otros', type: 'EXPENSE', icon: 'fa-bag-shopping', color: '#64748b' },
+      { id: 'cat_salary', name: 'Nómina', type: 'INCOME', icon: 'fa-briefcase', color: '#059669' },
+      { id: 'cat_free', name: 'Freelance', type: 'INCOME', icon: 'fa-laptop', color: '#4f46e5' },
+      { id: 'cat_sales', name: 'Ventas', type: 'INCOME', icon: 'fa-store', color: '#0284c7' },
+      { id: 'cat_int', name: 'Intereses', type: 'INCOME', icon: 'fa-chart-line', color: '#d97706' },
+      { id: 'cat_gift', name: 'Regalo', type: 'INCOME', icon: 'fa-gift', color: '#9333ea' }
+    ];
+
+    let state = {
+      profile: { ...DEFAULT_PROFILE },
+      accounts: [],
+      categories: [...DEFAULT_CATEGORIES],
+      transactions: []
+    };
+
+    let currentTab = 'home';
+    let accountTabFilter = 'all';
+    let plansAccountFilter = 'all';
+    let nextPaymentAccountId = null;
+    let highlightedPlanId = null;
+    let pendingPfpDataUrl = null;
+    let pendingBannerDataUrl = null;
+    let themeMode = 'light';
+
+    let chartByCategoryInst = null;
+    let chartByTypeInst = null;
+    let chartAssetsLiabInst = null;
+
+    function applyThemeMode(mode) {
+      themeMode = mode === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark-theme', themeMode === 'dark');
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', themeMode === 'dark' ? '#0b1220' : '#4f46e5');
+
+      const headerIcon = document.getElementById('headerThemeIcon');
+      if (headerIcon) headerIcon.className = themeMode === 'dark' ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+
+      const btnLight = document.getElementById('themeBtnLight');
+      const btnDark = document.getElementById('themeBtnDark');
+      if (btnLight && btnDark) {
+        btnLight.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${themeMode === 'light' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500'}`;
+        btnDark.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${themeMode === 'dark' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500'}`;
+      }
+
+      if (currentTab === 'settings') renderCharts();
+    }
+
+    function setThemeMode(mode) {
+      localStorage.setItem(THEME_KEY, mode);
+      applyThemeMode(mode);
+      showToast(mode === 'dark' ? 'Modo oscuro activado.' : 'Modo claro activado.', 'info');
+    }
+
+    function toggleThemeMode() {
+      setThemeMode(themeMode === 'dark' ? 'light' : 'dark');
+    }
+
+    function getSampleData() {
+      const today = new Date();
+      const fmt = (d) => d.toISOString().split('T')[0];
+      const daysAgo = (n) => { const d = new Date(today); d.setDate(d.getDate() - n); return fmt(d); };
+
+      return {
+        profile: { ...DEFAULT_PROFILE },
+        categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+        accounts: [
+          { id: 'a_bbva', type: 'CREDIT', name: 'BBVA Azul', institution: 'BBVA', limit: 45000, cutoffDay: 14, payday: 4, gradientId: 'bbva' },
+          { id: 'a_nu', type: 'CREDIT', name: 'Nu Morada', institution: 'Nu México', limit: 28000, cutoffDay: 20, payday: 10, gradientId: 'nu' },
+          { id: 'a_deb', type: 'DEBIT', name: 'Débito Nómina', institution: 'BBVA', balance: 18450, gradientId: 'obsidian' },
+          { id: 'a_sav', type: 'SAVINGS', name: 'Alcancía / Efectivo', institution: 'Fondo Emergencia', balance: 12500, goal: 25000, gradientId: 'emerald' },
+          { id: 'a_loan', type: 'LOAN', name: 'Préstamo Personal', institution: 'Kubo / Banco', totalAmount: 24000, months: 12, paidMonths: 5, monthlyRate: 1.8, payday: 15, gradientId: 'sunset' }
+        ],
+        transactions: [
+          { id: 't_1', txType: 'EXPENSE', accountId: 'a_bbva', categoryId: 'cat_tech', description: 'MacBook Air M3', mode: 'MSI', amount: 21600, months: 12, paidMonths: 4, monthlyRate: 0, date: daysAgo(120) },
+          { id: 't_2', txType: 'EXPENSE', accountId: 'a_nu', categoryId: 'cat_travel', description: 'Vuelos Cancún', mode: 'MSI', amount: 7800, months: 6, paidMonths: 2, monthlyRate: 0, date: daysAgo(60) },
+          { id: 't_3', txType: 'EXPENSE', accountId: 'a_bbva', categoryId: 'cat_other', description: 'Llantas nuevas', mode: 'MCI', amount: 9000, months: 9, paidMonths: 3, monthlyRate: 2.2, date: daysAgo(90) },
+          { id: 't_4', txType: 'EXPENSE', accountId: 'a_bbva', categoryId: 'cat_super', description: 'Despensa Walmart', mode: 'UNICA', amount: 1650, months: 1, paidMonths: 0, monthlyRate: 0, date: daysAgo(4) },
+          { id: 't_5', txType: 'EXPENSE', accountId: 'a_nu', categoryId: 'cat_subs', description: 'Spotify + iCloud', mode: 'UNICA', amount: 348, months: 1, paidMonths: 0, monthlyRate: 0, date: daysAgo(2) },
+          { id: 't_6', txType: 'INCOME', accountId: 'a_deb', categoryId: 'cat_salary', description: 'Pago Quincenal', mode: 'UNICA', amount: 14500, months: 1, paidMonths: 1, monthlyRate: 0, date: daysAgo(5) },
+          { id: 't_7', txType: 'EXPENSE', accountId: 'a_deb', categoryId: 'cat_food', description: 'Comida con amigos', mode: 'UNICA', amount: 620, months: 1, paidMonths: 1, monthlyRate: 0, date: daysAgo(1) }
+        ]
+      };
+    }
+
+    function formatMXN(num) {
+      return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(num) || 0);
+    }
+
+    function formatSignedMXN(num) {
+      const n = Number(num) || 0;
+      return `${n < 0 ? '-' : ''}${formatMXN(Math.abs(n))}`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str ?? '';
+      return div.innerHTML;
+    }
+
+    function getGradientById(id) {
+      return CARD_GRADIENTS.find(g => g.id === id) || CARD_GRADIENTS[0];
+    }
+
+    function getCategory(catId) {
+      return state.categories.find(c => c.id === catId) || { name: 'Sin categoría', icon: 'fa-tag', color: '#64748b' };
+    }
+
+    function getAccount(accId) {
+      return state.accounts.find(a => a.id === accId);
+    }
+
+    function calcAmortization(principal, months, paidMonths, monthlyRatePct) {
+      const p = Number(principal) || 0;
+      const m = Math.max(1, Number(months) || 1);
+      const pm = Math.min(m, Math.max(0, Number(paidMonths) || 0));
+      const r = (Number(monthlyRatePct) || 0) / 100;
+
+      let monthly = 0, total = p;
+      if (r === 0 || m === 1) {
+        monthly = p / m;
+        total = p;
+      } else {
+        const f = Math.pow(1 + r, m);
+        monthly = p * ((r * f) / (f - 1));
+        total = monthly * m;
+      }
+
+      const remainingMonths = m - pm;
+      const isCompleted = remainingMonths <= 0;
+      const paidAmount = Math.min(total, monthly * pm);
+      const remainingAmount = isCompleted ? 0 : Math.max(0, total - paidAmount);
+      const activeMonthly = isCompleted ? 0 : monthly;
+      const progressPct = Math.min(100, Math.round((pm / m) * 100));
+
+      return { monthly, activeMonthly, total, paidAmount, remainingAmount, paidMonths: pm, months: m, remainingMonths, isCompleted, progressPct };
+    }
+
+    function calcTxMath(tx) {
+      return calcAmortization(tx.amount, tx.months || 1, tx.paidMonths || 0, tx.mode === 'MCI' ? tx.monthlyRate : 0);
+    }
+
+    function calcLoanMath(acc) {
+      return calcAmortization(acc.totalAmount, acc.months || 1, acc.paidMonths || 0, acc.monthlyRate || 0);
+    }
+
+    // Incluye MSI + MCI activos + compras UNICA pendientes de liquidar
+    function getCreditPaymentBreakdown(acc) {
+      const txs = state.transactions.filter(t => t.accountId === acc.id && t.txType === 'EXPENSE');
+      let totalDebt = 0;
+      let installmentsMonthly = 0;
+      let unicaPending = 0;
+
+      txs.forEach(t => {
+        const m = calcTxMath(t);
+        totalDebt += m.remainingAmount;
+        if ((t.mode || 'UNICA') === 'UNICA') {
+          if (!m.isCompleted) unicaPending += m.remainingAmount;
+        } else {
+          installmentsMonthly += m.activeMonthly;
+        }
+      });
+
+      return {
+        totalDebt,
+        installmentsMonthly,
+        unicaPending,
+        paymentDue: installmentsMonthly + unicaPending
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
+            accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+            transactions: Array.isArray(parsed.transactions)
+              ? parsed.transactions.filter(t => t.txType !== 'CARD_PAYMENT')
+              : []
+          };
+        } else {
+          state = getSampleData();
+          saveState();
+        }
+      } catch {
+        state = getSampleData();
+      }
+      applyThemeMode(localStorage.getItem(THEME_KEY) || 'light');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast('Espacio de localStorage lleno.', 'error');
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      if (tab !== 'plans') highlightedPlanId = null;
+      ['home', 'accounts', 'plans', 'settings'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'settings') {
+        applyThemeMode(themeMode);
+        renderCharts();
+        renderCategoriesManager();
+      }
+    }
+
+    function goToPlansForAccount(accountId = 'all', txId = null) {
+      plansAccountFilter = accountId || 'all';
+      highlightedPlanId = txId || null;
+      switchTab('plans');
+      if (txId) {
+        setTimeout(() => {
+          const el = document.getElementById('plan-card-' + txId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+
+    function goToPlansForTx(accountId, txId) {
+      goToPlansForAccount(accountId, txId);
+    }
+
+    function handleNextPaymentCardClick() {
+      if (!nextPaymentAccountId) {
+        switchTab('plans');
+        return;
+      }
+      goToPlansForAccount(nextPaymentAccountId);
+    }
+
+    function filterTransactionsByAccount(accId) {
+      if (currentTab !== 'home') {
+        currentTab = 'home';
+        ['home', 'accounts', 'plans', 'settings'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== 'home');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === 'home';
+          btn.classList.toggle('text-indigo-600', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
+      document.getElementById('filterAccount').value = accId;
+      renderTransactions();
+      document.getElementById('transactionsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAll() {
+      renderProfile();
+      populateFilterSelects();
+      renderKPIs();
+      renderHomeAccountsCarousel();
+      renderTransactions();
+      renderAccountsView();
+      renderPlansView();
+      if (currentTab === 'settings') {
+        renderCharts();
+        renderCategoriesManager();
+      }
+    }
+
+    function renderGreeting() {
+      const hour = new Date().getHours();
+      const iconEl = document.getElementById('greetingIcon');
+      const textEl = document.getElementById('greetingText');
+      if (hour >= 5 && hour < 12) {
+        textEl.textContent = 'Buenos días,';
+        iconEl.className = 'fa-solid fa-sun text-amber-500';
+      } else if (hour >= 12 && hour < 19) {
+        textEl.textContent = 'Buenas tardes,';
+        iconEl.className = 'fa-solid fa-cloud-sun text-orange-500';
+      } else {
+        textEl.textContent = 'Buenas noches,';
+        iconEl.className = 'fa-solid fa-moon text-indigo-500';
+      }
+    }
+
+    function renderProfile() {
+      renderGreeting();
+      document.getElementById('profileNameDisplay').textContent = state.profile.name || DEFAULT_PROFILE.name;
+      document.getElementById('pfpImg').src = pendingPfpDataUrl || state.profile.pfpUrl || DEFAULT_PROFILE.pfpUrl;
+      document.getElementById('bannerImg').src = pendingBannerDataUrl || state.profile.bannerUrl || DEFAULT_PROFILE.bannerUrl;
+      document.getElementById('tempImageNotice').classList.toggle('hidden', !(pendingPfpDataUrl || pendingBannerDataUrl));
+    }
+
+    function populateFilterSelects() {
+      const fAcc = document.getElementById('filterAccount');
+      const prevAcc = fAcc.value;
+      fAcc.innerHTML = '<option value="all">Todas las cuentas</option>' +
+        state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+      if ([...fAcc.options].some(o => o.value === prevAcc)) fAcc.value = prevAcc;
+
+      const fCat = document.getElementById('filterCategory');
+      const prevCat = fCat.value;
+      fCat.innerHTML = '<option value="all">Todas categorías</option>' +
+        state.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      if ([...fCat.options].some(o => o.value === prevCat)) fCat.value = prevCat;
+    }
+
+    function renderKPIs() {
+      let totalAssets = 0;
+      let tdcGlobalDebt = 0;
+      let loansDebt = 0;
+      let globalMonthlyObligations = 0;
+
+      state.accounts.forEach(a => {
+        if (a.type === 'DEBIT' || a.type === 'SAVINGS') totalAssets += (Number(a.balance) || 0);
+        if (a.type === 'CREDIT') {
+          const cs = getCreditPaymentBreakdown(a);
+          tdcGlobalDebt += cs.totalDebt;
+          globalMonthlyObligations += cs.paymentDue;
+        }
+        if (a.type === 'LOAN') {
+          const m = calcLoanMath(a);
+          loansDebt += m.remainingAmount;
+          globalMonthlyObligations += m.activeMonthly;
+        }
+      });
+
+      const now = new Date();
+      const curMonth = now.toISOString().slice(0, 7);
+      let monthIncome = 0;
+      let monthExpense = 0;
+
+      state.transactions.forEach(tx => {
+        if (tx.txType === 'TRANSFER') return;
+        if ((tx.date || '').startsWith(curMonth)) {
+          if (tx.txType === 'INCOME') monthIncome += Number(tx.amount) || 0;
+          if (tx.txType === 'EXPENSE') monthExpense += Number(tx.amount) || 0;
+        }
+      });
+
+      const totalLiabilities = tdcGlobalDebt + loansDebt;
+      const netWorth = totalAssets - totalLiabilities;
+      const sumBoth = totalAssets + totalLiabilities;
+      const assetsPct = sumBoth > 0 ? Math.round((totalAssets / sumBoth) * 100) : 50;
+      const liabPct = sumBoth > 0 ? (100 - assetsPct) : 50;
+
+      document.getElementById('kpiNetWorth').textContent = formatMXN(netWorth);
+      document.getElementById('kpiTotalAssets').textContent = formatMXN(totalAssets);
+      document.getElementById('kpiTotalLiabilities').textContent = formatMXN(totalLiabilities);
+      document.getElementById('assetsRatioLabel').textContent = `Activos: ${assetsPct}%`;
+      document.getElementById('liabilitiesRatioLabel').textContent = `Pasivos: ${liabPct}%`;
+      document.getElementById('assetsRatioBar').style.width = `${assetsPct}%`;
+      document.getElementById('liabilitiesRatioBar').style.width = `${liabPct}%`;
+
+      document.getElementById('kpiMonthIncome').textContent = formatMXN(monthIncome);
+      document.getElementById('kpiMonthExpense').textContent = formatMXN(monthExpense);
+      document.getElementById('kpiMonthlyObligations').textContent = formatMXN(globalMonthlyObligations);
+
+      renderNextPaymentCard(totalAssets);
+    }
+
+    function getNextPayDate(payday) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const day = Math.min(31, Math.max(1, parseInt(payday, 10) || 1));
+      let target = new Date(now.getFullYear(), now.getMonth(), day);
+      if (target < now) target = new Date(now.getFullYear(), now.getMonth() + 1, day);
+      const daysUntil = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      return { date: target, daysUntil };
+    }
+
+    function renderNextPaymentCard(totalAssets) {
+      const candidates = [];
+      state.accounts.forEach(acc => {
+        if (acc.type === 'CREDIT') {
+          const cs = getCreditPaymentBreakdown(acc);
+          if (cs.paymentDue > 0) {
+            const p = getNextPayDate(acc.payday);
+            candidates.push({ id: acc.id, name: acc.name, due: cs.paymentDue, ...p });
+          }
+        } else if (acc.type === 'LOAN') {
+          const m = calcLoanMath(acc);
+          if (!m.isCompleted && m.activeMonthly > 0) {
+            const p = getNextPayDate(acc.payday);
+            candidates.push({ id: acc.id, name: acc.name, due: m.activeMonthly, ...p });
+          }
+        }
+      });
+
+      const nameEl = document.getElementById('nextPayAccountName');
+      const badgeEl = document.getElementById('nextPayDaysBadge');
+      const diffEl = document.getElementById('nextPayDiffValue');
+      const hintEl = document.getElementById('nextPayStatusHint');
+      const amtEl = document.getElementById('nextPayAmount');
+      const dateEl = document.getElementById('nextPayDateLabel');
+      const cardEl = document.getElementById('nextPaymentCard');
+
+      if (!candidates.length) {
+        nextPaymentAccountId = null;
+        nameEl.textContent = 'Sin pagos pendientes';
+        badgeEl.textContent = 'Al día';
+        badgeEl.className = 'shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700';
+        diffEl.textContent = formatMXN(totalAssets);
+        diffEl.className = 'text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-emerald-600 mt-0.5';
+        hintEl.textContent = 'No tienes pagos ni cuotas próximas.';
+        amtEl.textContent = '$0.00';
+        dateEl.textContent = '--';
+        cardEl.className = 'rounded-3xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between relative overflow-hidden cursor-pointer hover:border-sky-300 transition';
+        return;
+      }
+
+      candidates.sort((a, b) => a.daysUntil - b.daysUntil);
+      const next = candidates[0];
+      nextPaymentAccountId = next.id;
+      const diff = totalAssets - next.due;
+      const isShort = diff < 0;
+
+      nameEl.textContent = next.name;
+      badgeEl.textContent = next.daysUntil === 0 ? '¡Vence hoy!' : `En ${next.daysUntil} ${next.daysUntil === 1 ? 'día' : 'días'}`;
+      badgeEl.className = `shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold ${next.daysUntil <= 5 ? 'bg-rose-50 text-rose-700' : 'bg-sky-50 text-sky-700'}`;
+      diffEl.textContent = `${diff >= 0 ? '+' : ''}${formatMXN(diff)}`;
+      diffEl.className = `text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums mt-0.5 ${isShort ? 'text-rose-600' : 'text-emerald-600'}`;
+      hintEl.textContent = isShort ? 'Te falta este monto en tus activos para cubrir el pago.' : 'Tienes activos suficientes para cubrir este pago.';
+      amtEl.textContent = formatMXN(next.due);
+      dateEl.textContent = next.date.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+      cardEl.className = `tilt-3d rounded-3xl bg-white border p-5 shadow-sm flex flex-col justify-between relative overflow-hidden cursor-pointer hover:border-sky-300 transition ${isShort ? 'border-rose-200' : 'border-emerald-200/80'}`;
+    }
+
+    function getAccountCardStats(acc) {
+      if (acc.type === 'CREDIT') {
+        const cs = getCreditPaymentBreakdown(acc);
+        const available = (Number(acc.limit) || 0) - cs.totalDebt;
+        return {
+          label: 'Deuda global TDC',
+          main: -cs.totalDebt,
+          sub: `Disponible: ${formatMXN(available)}`,
+          icon: 'fa-credit-card'
+        };
+      }
+      if (acc.type === 'LOAN') {
+        const m = calcLoanMath(acc);
+        return {
+          label: 'Por liquidar',
+          main: -m.remainingAmount,
+          sub: m.isCompleted ? 'Liquidado' : `Faltan ${m.remainingMonths} meses`,
+          icon: 'fa-file-invoice-dollar'
+        };
+      }
+      if (acc.type === 'SAVINGS') {
+        return { label: 'Ahorro / Efectivo', main: Number(acc.balance) || 0, sub: acc.goal ? `Meta: ${formatMXN(acc.goal)}` : 'Alcancía personal', icon: 'fa-piggy-bank' };
+      }
+      return { label: 'Saldo disponible', main: Number(acc.balance) || 0, sub: acc.institution || 'Débito', icon: 'fa-building-columns' };
+    }
+
+    function renderHomeAccountsCarousel() {
+      const el = document.getElementById('homeAccountsCarousel');
+      if (!state.accounts.length) {
+        el.innerHTML = `<div class="w-full p-5 rounded-2xl bg-white border border-dashed border-slate-300 text-center text-xs text-slate-500">Agrega tu primera cuenta en la pestaña Cuentas.</div>`;
+        return;
+      }
+      el.innerHTML = state.accounts.map(acc => {
+        const g = getGradientById(acc.gradientId);
+        const s = getAccountCardStats(acc);
+        return `
+          <div onclick="filterTransactionsByAccount('${acc.id}')" class="wallet-card tilt-3d snap-start shrink-0 w-56 rounded-2xl p-4 text-white shadow-md cursor-pointer flex flex-col justify-between min-h-[128px]" style="background:${g.css};">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="text-[11px] font-bold truncate pr-2">${escapeHtml(acc.name)}</span>
+              <i class="fa-solid ${s.icon} text-white/80 text-xs"></i>
+            </div>
+            <div class="my-2 relative z-10">
+              <p class="text-[10px] text-white/75">${s.label}</p>
+              <p class="text-lg font-extrabold tabular-nums">${formatSignedMXN(s.main)}</p>
+            </div>
+            <p class="text-[10px] text-white/85 truncate relative z-10">${s.sub}</p>
+          </div>
+        `;
+      }).join('');
+      init3DTiltCards();
+    }
+
+    function formatDateHeader(dateStr) {
+      if (!dateStr) return 'Sin fecha';
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      if (dateStr === todayStr) return 'Hoy';
+      if (dateStr === yesterday.toISOString().split('T')[0]) return 'Ayer';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const formatted = new Date(y, m - 1, d).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    let txObserver = null;
+    function observeTxReveals() {
+      if (txObserver) txObserver.disconnect();
+      const els = document.querySelectorAll('.tx-reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      txObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            txObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+      els.forEach((el, idx) => {
+        el.style.transitionDelay = `${Math.min(idx % 6, 5) * 45}ms`;
+        txObserver.observe(el);
+      });
+    }
+
+    function init3DTiltCards() {
+      document.querySelectorAll('.tilt-3d').forEach(card => {
+        if (card.dataset.tiltBound === '1') return;
+        card.dataset.tiltBound = '1';
+        const applyTilt = (clientX, clientY) => {
+          const rect = card.getBoundingClientRect();
+          const rotateX = (((clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -7;
+          const rotateY = (((clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+        };
+        const resetTilt = () => { card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'; };
+        card.addEventListener('mousemove', e => applyTilt(e.clientX, e.clientY));
+        card.addEventListener('mouseleave', resetTilt);
+        card.addEventListener('touchmove', e => { if (e.touches?.[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        card.addEventListener('touchend', resetTilt);
+      });
+    }
+
+    function renderTransactions() {
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const fType = document.getElementById('filterTxType').value;
+      const fAcc = document.getElementById('filterAccount').value;
+      const fCat = document.getElementById('filterCategory').value;
+      const fMode = document.getElementById('filterMode').value;
+
+      const filtered = state.transactions.filter(tx => {
+        if (fType !== 'all' && tx.txType !== fType) return false;
+        if (fAcc !== 'all' && tx.accountId !== fAcc && tx.toAccountId !== fAcc) return false;
+        if (fCat !== 'all' && tx.categoryId !== fCat) return false;
+        if (fMode !== 'all' && (tx.mode || 'UNICA') !== fMode) return false;
+        if (q) {
+          const acc = getAccount(tx.accountId);
+          const toAcc = getAccount(tx.toAccountId);
+          const cat = getCategory(tx.categoryId);
+          const hay = `${tx.description} ${acc ? acc.name : ''} ${toAcc ? toAcc.name : ''} ${cat.name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const list = filtered.slice(0, 50);
+      document.getElementById('filteredSummaryBadge').textContent =
+        filtered.length > 50 ? `Mostrando últimos 50 de ${filtered.length} registros` : `Mostrando ${list.length} de ${state.transactions.length} registros`;
+
+      const container = document.getElementById('transactionsList');
+      if (!list.length) {
+        container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">No hay movimientos con estos filtros.</div>`;
+        return;
+      }
+
+      const groups = {};
+      list.forEach(tx => {
+        const key = tx.date || 'Sin fecha';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(tx);
+      });
+
+      container.innerHTML = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(dateKey => {
+        const itemsHtml = groups[dateKey].map(tx => {
+          const acc = getAccount(tx.accountId);
+          const toAcc = getAccount(tx.toAccountId);
+          const isInc = tx.txType === 'INCOME';
+          const isTrans = tx.txType === 'TRANSFER';
+          const isCreditExpense = !isInc && !isTrans && acc && acc.type === 'CREDIT';
+          const cat = isTrans ? { name: 'Transferencia', icon: 'fa-right-left', color: '#0ea5e9' } : getCategory(tx.categoryId);
+          const m = calcTxMath(tx);
+          const showPlanBadge = isCreditExpense && (tx.mode === 'MSI' || tx.mode === 'MCI' || tx.mode === 'UNICA');
+          const subtitle = isTrans
+            ? `${acc ? escapeHtml(acc.name) : 'Origen'} → ${toAcc ? escapeHtml(toAcc.name) : 'Destino'}`
+            : (acc ? escapeHtml(acc.name) : 'Cuenta');
+          const amtColor = isInc ? 'text-emerald-600' : (isTrans ? 'text-sky-600' : 'text-slate-900');
+          const amtPrefix = isInc ? '+' : (isTrans ? '⇄ ' : '-');
+
+          const rowClick = isCreditExpense ? `onclick="goToPlansForTx('${acc.id}', '${tx.id}')"` : '';
+          const planLabel = tx.mode === 'UNICA'
+            ? (m.isCompleted ? 'Pagada' : 'Pendiente')
+            : `${tx.mode} ${m.paidMonths}/${m.months}`;
+
+          return `
+            <div ${rowClick} class="tx-reveal px-4 py-3.5 flex items-center justify-between gap-3 transition ${isCreditExpense ? 'cursor-pointer' : ''}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm" style="background:${cat.color};">
+                  <i class="fa-solid ${cat.icon} text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(tx.description)}</p>
+                  <div class="flex items-center gap-1.5 text-[11px] text-slate-500 flex-wrap mt-0.5">
+                    <span>${subtitle}</span>
+                    ${showPlanBadge ? `<span class="px-1.5 py-0.2 rounded ${m.isCompleted ? 'bg-emerald-50 text-emerald-700' : 'bg-sky-50 text-sky-700'} font-bold text-[10px]">${planLabel}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                <div class="text-right">
+                  <p class="text-sm font-extrabold tabular-nums ${amtColor}">${amtPrefix}${formatMXN(tx.amount)}</p>
+                  ${isCreditExpense && !m.isCompleted ? `<p class="text-[10px] text-rose-600 font-semibold">${tx.mode === 'UNICA' ? 'Por liquidar' : `Faltan ${m.remainingMonths}m`}</p>` : ''}
+                </div>
+                <button onclick="openTransactionModal('${tx.txType}', '${tx.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-500 hover:text-sky-700 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                <button onclick="confirmDeleteTx('${tx.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-trash text-[10px]"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="tx-date-group">
+            <div class="sticky top-0 z-10 px-4 py-1.5 bg-slate-50/95 backdrop-blur-sm border-y border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${formatDateHeader(dateKey)}</span>
+              <span class="text-[10px] font-semibold text-slate-400">${groups[dateKey].length} mov.</span>
+            </div>
+            <div class="divide-y divide-slate-100">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      observeTxReveals();
+    }
+
+    function clearFilters() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterTxType').value = 'all';
+      document.getElementById('filterAccount').value = 'all';
+      document.getElementById('filterCategory').value = 'all';
+      document.getElementById('filterMode').value = 'all';
+      renderTransactions();
+    }
+
+    function setAccountTabFilter(type) {
+      accountTabFilter = type;
+      document.querySelectorAll('.acc-filter-btn').forEach(b => {
+        const active = b.dataset.acctab === type;
+        b.className = `acc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${active ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}`;
+      });
+      renderAccountsView();
+    }
+
+    function renderAccountsView() {
+      const container = document.getElementById('accountsContainer');
+      const groups = [
+        { type: 'CREDIT', title: 'Tarjetas de Crédito (TDC)', icon: 'fa-credit-card', color: 'text-indigo-600' },
+        { type: 'DEBIT', title: 'Cuentas de Débito', icon: 'fa-building-columns', color: 'text-slate-800' },
+        { type: 'SAVINGS', title: 'Ahorros / Alcancía / Efectivo', icon: 'fa-piggy-bank', color: 'text-emerald-600' },
+        { type: 'LOAN', title: 'Préstamos Personales', icon: 'fa-file-invoice-dollar', color: 'text-amber-600' }
+      ].filter(g => accountTabFilter === 'all' || g.type === accountTabFilter);
+
+      let html = '';
+      groups.forEach(gr => {
+        const accs = state.accounts.filter(a => a.type === gr.type);
+        if (!accs.length && accountTabFilter === 'all') return;
+        html += `
+          <div class="space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <i class="fa-solid ${gr.icon} ${gr.color}"></i> ${gr.title} (${accs.length})
+            </h3>
+            <div class="grid grid-cols-2 gap-3 tilt-3d-wrapper">
+              ${accs.length ? accs.map(acc => {
+                const g = getGradientById(acc.gradientId);
+                const s = getAccountCardStats(acc);
+                return `
+                  <div class="wallet-card tilt-3d rounded-2xl p-3.5 sm:p-4 text-white shadow-md flex flex-col justify-between min-h-[150px]" style="background:${g.css};">
+                    <div class="flex items-start justify-between gap-1 relative z-10">
+                      <div class="min-w-0">
+                        <p class="text-[9px] uppercase tracking-wider text-white/80 font-semibold truncate">${escapeHtml(acc.institution || gr.title)}</p>
+                        <h4 class="text-sm sm:text-base font-extrabold truncate">${escapeHtml(acc.name)}</h4>
+                      </div>
+                      <div class="flex gap-1 shrink-0">
+                        <button onclick="openAccountModal('${acc.id}')" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                        <button onclick="confirmDeleteAccount('${acc.id}')" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-rose-500/80 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                      </div>
+                    </div>
+                    <div class="my-2 relative z-10">
+                      <p class="text-[10px] text-white/75">${s.label}</p>
+                      <p class="text-lg sm:text-xl font-extrabold tabular-nums truncate">${formatSignedMXN(s.main)}</p>
+                    </div>
+                    <p class="text-[10px] text-white/90 font-medium truncate relative z-10">${s.sub}</p>
+                  </div>
+                `;
+              }).join('') : `<p class="col-span-2 text-xs text-slate-400 bg-white p-4 rounded-2xl border border-dashed border-slate-200">Sin cuentas en esta categoría.</p>`}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html || `<p class="text-center text-sm text-slate-400 py-10">Aún no tienes cuentas registradas.</p>`;
+      init3DTiltCards();
+    }
+
+    function setPlansAccountFilter(accId) { plansAccountFilter = accId; renderPlansView(); }
+
+    function renderPlansView() {
+      const creditAndLoans = state.accounts.filter(a => a.type === 'CREDIT' || a.type === 'LOAN');
+      if (plansAccountFilter !== 'all' && !creditAndLoans.some(a => a.id === plansAccountFilter)) plansAccountFilter = 'all';
+
+      document.getElementById('plansFilterChips').innerHTML = [
+        `<button onclick="setPlansAccountFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer transition ${plansAccountFilter === 'all' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700'}">Todas</button>`,
+        ...creditAndLoans.map(a => `
+          <button onclick="setPlansAccountFilter('${a.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer transition ${plansAccountFilter === a.id ? 'bg-sky-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700'}">
+            <i class="fa-solid ${a.type === 'CREDIT' ? 'fa-credit-card' : 'fa-file-invoice-dollar'} mr-1 text-[10px]"></i>${escapeHtml(a.name)}
+          </button>
+        `)
+      ].join('');
+
+      const items = [];
+      state.transactions.forEach(tx => {
+        const acc = getAccount(tx.accountId);
+        if (tx.txType === 'EXPENSE' && acc && acc.type === 'CREDIT') {
+          if (plansAccountFilter !== 'all' && tx.accountId !== plansAccountFilter) return;
+          const cat = getCategory(tx.categoryId);
+          const m = calcTxMath(tx);
+          const isUnica = (tx.mode || 'UNICA') === 'UNICA';
+          items.push({
+            kind: 'TX',
+            isUnica,
+            id: tx.id,
+            title: tx.description,
+            subtitle: `${acc.name} • ${isUnica ? '1 Exhibición' : tx.mode} • ${cat.name}`,
+            icon: cat.icon,
+            color: cat.color,
+            ...m
+          });
+        }
+      });
+
+      state.accounts.forEach(acc => {
+        if (acc.type === 'LOAN') {
+          if (plansAccountFilter !== 'all' && acc.id !== plansAccountFilter) return;
+          items.push({ kind: 'LOAN', isUnica: false, id: acc.id, title: acc.name, subtitle: `${acc.institution || 'Préstamo'} • Día de pago ${acc.payday}`, icon: 'fa-file-invoice-dollar', color: '#d97706', ...calcLoanMath(acc) });
+        }
+      });
+
+      items.sort((a, b) => (a.isCompleted !== b.isCompleted ? (a.isCompleted ? 1 : -1) : a.remainingMonths - b.remainingMonths));
+      const active = items.filter(i => !i.isCompleted);
+      const monthlyFixed = active.reduce((s, i) => s + (i.isUnica ? i.remainingAmount : i.activeMonthly), 0);
+      document.getElementById('plansMonthlySum').textContent = formatMXN(monthlyFixed);
+      document.getElementById('plansActiveCount').textContent = `${active.length} compromiso(s) activo(s)`;
+      document.getElementById('plansRemainingSum').textContent = formatMXN(active.reduce((s, i) => s + i.remainingAmount, 0));
+      document.getElementById('plansNextFreeLabel').textContent = active.length ? `Más próximo a liquidar: ${active[0].remainingMonths} mes(es)` : '¡Libre de deudas en TDC!';
+
+      const list = document.getElementById('plansList');
+      if (!items.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400">No hay compras ni préstamos para este filtro.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(it => {
+        const isHighlighted = highlightedPlanId === it.id;
+        return `
+          <div id="plan-card-${it.id}" class="bg-white rounded-2xl border ${isHighlighted ? 'border-sky-500 ring-2 ring-sky-200' : 'border-slate-200'} p-4 shadow-sm space-y-3 ${it.isCompleted ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background:${it.color};"><i class="fa-solid ${it.icon}"></i></div>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-bold text-slate-900 truncate ${it.isCompleted ? 'line-through' : ''}">${escapeHtml(it.title)}</h4>
+                  <p class="text-[11px] text-slate-500 truncate">${escapeHtml(it.subtitle)}</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${it.isCompleted ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">
+                ${it.isCompleted ? 'Liquidado' : (it.isUnica ? 'Pendiente' : `Faltan ${it.remainingMonths} ${it.remainingMonths === 1 ? 'mes' : 'meses'}`)}
+              </span>
+            </div>
+            ${!it.isUnica ? `
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-[11px] font-semibold">
+                  <span class="text-slate-600">${it.paidMonths} de ${it.months} mensualidades pagadas</span>
+                  <span class="text-sky-700">${it.progressPct}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${it.isCompleted ? 'bg-emerald-500' : 'bg-sky-500'}" style="width:${it.progressPct}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <div class="flex gap-4">
+                <div><p class="text-[10px] text-slate-400 uppercase font-semibold">${it.isUnica ? 'Monto' : 'Mensualidad'}</p><p class="text-xs font-extrabold text-slate-900 tabular-nums">${formatMXN(it.monthly)}</p></div>
+                <div><p class="text-[10px] text-slate-400 uppercase font-semibold">Restante</p><p class="text-xs font-extrabold text-rose-600 tabular-nums">${formatMXN(it.remainingAmount)}</p></div>
+              </div>
+              ${!it.isCompleted
+                ? `<button onclick="advancePlanMonth('${it.kind}','${it.id}', 1)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">${it.isUnica ? 'Marcar pagado' : 'Pagar mes'}</button>`
+                : `<button onclick="advancePlanMonth('${it.kind}','${it.id}', -1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Revertir</button>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advancePlanMonth(kind, id, delta) {
+      if (kind === 'TX') {
+        const tx = state.transactions.find(t => t.id === id);
+        if (tx) tx.paidMonths = Math.min(tx.months || 1, Math.max(0, (tx.paidMonths || 0) + delta));
+      } else {
+        const acc = state.accounts.find(a => a.id === id);
+        if (acc) acc.paidMonths = Math.min(acc.months, Math.max(0, (acc.paidMonths || 0) + delta));
+      }
+      saveState();
+      renderAll();
+      showToast(delta > 0 ? 'Compra actualizada como pagada/avanzada.' : 'Se revirtió el estado de pago.', 'success');
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const isDark = themeMode === 'dark';
+      const borderCol = isDark ? '#111b2e' : '#ffffff';
+      const tickCol = isDark ? '#94a3b8' : '#64748b';
+      const gridCol = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.06)';
+
+      const catTotals = {};
+      state.transactions.filter(t => t.txType === 'EXPENSE').forEach(t => {
+        catTotals[t.categoryId] = (catTotals[t.categoryId] || 0) + (Number(t.amount) || 0);
+      });
+      const catEntries = Object.entries(catTotals);
+      if (chartByCategoryInst) chartByCategoryInst.destroy();
+      chartByCategoryInst = new Chart(document.getElementById('chartByCategory'), {
+        type: 'doughnut',
+        data: {
+          labels: catEntries.length ? catEntries.map(([id]) => getCategory(id).name) : ['Sin datos'],
+          datasets: [{ data: catEntries.length ? catEntries.map(([, v]) => v) : [1], backgroundColor: catEntries.length ? catEntries.map(([id]) => getCategory(id).color) : ['#334155'], borderWidth: 2, borderColor: borderCol }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: tickCol, boxWidth: 10, font: { size: 10 } } } } }
+      });
+
+      let msi = 0, mci = 0, unica = 0, loans = 0;
+      state.transactions.filter(t => t.txType === 'EXPENSE').forEach(t => {
+        const acc = getAccount(t.accountId);
+        if (acc && acc.type === 'CREDIT') {
+          const m = calcTxMath(t);
+          if (t.mode === 'MSI') msi += m.activeMonthly;
+          else if (t.mode === 'MCI') mci += m.activeMonthly;
+          else if (!m.isCompleted) unica += m.remainingAmount;
+        }
+      });
+      state.accounts.filter(a => a.type === 'LOAN').forEach(a => loans += calcLoanMath(a).activeMonthly);
+      const hasT = (msi + mci + unica + loans) > 0;
+
+      if (chartByTypeInst) chartByTypeInst.destroy();
+      chartByTypeInst = new Chart(document.getElementById('chartByType'), {
+        type: 'doughnut',
+        data: {
+          labels: ['MSI', 'MCI', '1 Ex. TDC', 'Préstamos'],
+          datasets: [{ data: hasT ? [msi, mci, unica, loans] : [1, 0, 0, 0], backgroundColor: hasT ? ['#4f46e5', '#f59e0b', '#0f172a', '#ef4444'] : ['#334155'], borderWidth: 2, borderColor: borderCol }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: tickCol, boxWidth: 10, font: { size: 10 } } } } }
+      });
+
+      let deb = 0, sav = 0, tdc = 0, ln = 0;
+      state.accounts.forEach(a => {
+        if (a.type === 'DEBIT') deb += Number(a.balance) || 0;
+        if (a.type === 'SAVINGS') sav += Number(a.balance) || 0;
+        if (a.type === 'CREDIT') tdc += getCreditPaymentBreakdown(a).totalDebt;
+        if (a.type === 'LOAN') ln += calcLoanMath(a).remainingAmount;
+      });
+
+      if (chartAssetsLiabInst) chartAssetsLiabInst.destroy();
+      chartAssetsLiabInst = new Chart(document.getElementById('chartAssetsLiabilities'), {
+        type: 'bar',
+        data: { labels: ['Débito', 'Ahorros', 'TDC global', 'Préstamos'], datasets: [{ label: 'Monto MXN', data: [deb, sav, tdc, ln], backgroundColor: ['#10b981', '#059669', '#f43f5e', '#d97706'], borderRadius: 8 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { ticks: { color: tickCol }, grid: { display: false } }, y: { ticks: { color: tickCol, callback: v => '$' + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }, grid: { color: gridCol } } }
+        }
+      });
+    }
+
+    function renderCategoriesManager() {
+      const renderItem = (c) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0" style="background:${c.color};"><i class="fa-solid ${c.icon} text-xs"></i></span>
+            <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(c.name)}</span>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="openCategoryModal('${c.id}')" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-500 hover:text-indigo-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-pen text-[10px]"></i></button>
+            <button onclick="confirmDeleteCategory('${c.id}')" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-500 hover:text-rose-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-trash text-[10px]"></i></button>
+          </div>
+        </div>
+      `;
+      document.getElementById('expenseCategoriesGrid').innerHTML = state.categories.filter(c => c.type === 'EXPENSE').map(renderItem).join('');
+      document.getElementById('incomeCategoriesGrid').innerHTML = state.categories.filter(c => c.type === 'INCOME').map(renderItem).join('');
+    }
+
+    function openCategoryModal(catId = null) {
+      const isEdit = Boolean(catId);
+      document.getElementById('categoryModalTitle').textContent = isEdit ? 'Editar Categoría' : 'Nueva Categoría';
+      document.getElementById('catIconSearch').value = '';
+      let color = CAT_COLORS[0], icon = CAT_ICONS[0];
+      if (isEdit) {
+        const c = state.categories.find(x => x.id === catId);
+        if (!c) return;
+        document.getElementById('catIdInput').value = c.id;
+        document.getElementById('catNameInput').value = c.name;
+        document.getElementById('catTypeInput').value = c.type;
+        color = c.color; icon = c.icon;
+      } else {
+        document.getElementById('catIdInput').value = '';
+        document.getElementById('catNameInput').value = '';
+        document.getElementById('catTypeInput').value = 'EXPENSE';
+      }
+      selectCatColor(color);
+      selectCatIcon(icon);
+      openModal('categoryModal');
+    }
+
+    function selectCatColor(hex) {
+      document.getElementById('catColorInput').value = hex;
+      document.getElementById('catColorPicker').innerHTML = CAT_COLORS.map(c => `
+        <button type="button" onclick="selectCatColor('${c}')" class="w-7 h-7 rounded-full cursor-pointer ${c === hex ? 'ring-2 ring-offset-2 ring-indigo-500 scale-110' : ''}" style="background:${c};"></button>
+      `).join('');
+    }
+
+    function selectCatIcon(ic) { document.getElementById('catIconInput').value = ic; renderCatIconPicker(); }
+
+    function renderCatIconPicker() {
+      const selected = document.getElementById('catIconInput').value || CAT_ICONS[0];
+      const q = (document.getElementById('catIconSearch')?.value || '').trim().toLowerCase();
+      const icons = q ? CAT_ICONS.filter(i => i.toLowerCase().includes(q)) : CAT_ICONS;
+      const picker = document.getElementById('catIconPicker');
+      picker.innerHTML = icons.length
+        ? icons.map(i => `<button type="button" onclick="selectCatIcon('${i}')" class="h-10 rounded-lg flex items-center justify-center cursor-pointer ${i === selected ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'}"><i class="fa-solid ${i}"></i></button>`).join('')
+        : `<p class="col-span-6 text-center text-[11px] text-slate-400 py-4">Sin coincidencias</p>`;
+    }
+
+    function saveCategory(e) {
+      e.preventDefault();
+      const id = document.getElementById('catIdInput').value;
+      const data = {
+        id: id || ('cat_' + Date.now()),
+        name: document.getElementById('catNameInput').value.trim(),
+        type: document.getElementById('catTypeInput').value,
+        color: document.getElementById('catColorInput').value || CAT_COLORS[0],
+        icon: document.getElementById('catIconInput').value || CAT_ICONS[0]
+      };
+      if (id) {
+        const idx = state.categories.findIndex(c => c.id === id);
+        if (idx !== -1) state.categories[idx] = data;
+      } else state.categories.push(data);
+      saveState(); renderAll(); closeModal('categoryModal'); showToast('Categoría guardada.', 'success');
+    }
+
+    function confirmDeleteCategory(id) {
+      if (state.categories.length <= 2) return showToast('Debes mantener al menos una categoría.', 'error');
+      const c = state.categories.find(x => x.id === id);
+      if (!c) return;
+      showConfirm('Eliminar categoría', `¿Seguro que deseas borrar "${c.name}"?`, () => {
+        state.categories = state.categories.filter(x => x.id !== id);
+        saveState(); renderAll(); showToast('Categoría eliminada.', 'info');
+      });
+    }
+
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+    function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+
+    function compressImageFile(file, maxWidth, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openProfileModal() {
+      pendingPfpDataUrl = null; pendingBannerDataUrl = null;
+      document.getElementById('profileNameInput').value = state.profile.name || DEFAULT_PROFILE.name;
+      const pfp = state.profile.pfpUrl || '', ban = state.profile.bannerUrl || '';
+      document.getElementById('pfpUrlInput').value = pfp.startsWith('data:') ? '' : pfp;
+      document.getElementById('bannerUrlInput').value = ban.startsWith('data:') ? '' : ban;
+      renderProfile(); openModal('profileModal');
+    }
+
+    async function previewLocalImage(event, type) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        if (type === 'pfp') { pendingPfpDataUrl = await compressImageFile(file, 400, 0.85); document.getElementById('pfpUrlInput').value = ''; }
+        else { pendingBannerDataUrl = await compressImageFile(file, 1280, 0.82); document.getElementById('bannerUrlInput').value = ''; }
+        renderProfile(); showToast('Imagen lista; pulsa Guardar para conservarla.', 'info');
+      } catch { showToast('No se pudo procesar la imagen.', 'error'); }
+      event.target.value = '';
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.profile.name = document.getElementById('profileNameInput').value.trim() || DEFAULT_PROFILE.name;
+      const pfp = document.getElementById('pfpUrlInput').value.trim(), ban = document.getElementById('bannerUrlInput').value.trim();
+      if (pendingPfpDataUrl) state.profile.pfpUrl = pendingPfpDataUrl; else if (pfp) state.profile.pfpUrl = pfp;
+      if (pendingBannerDataUrl) state.profile.bannerUrl = pendingBannerDataUrl; else if (ban) state.profile.bannerUrl = ban;
+      pendingPfpDataUrl = null; pendingBannerDataUrl = null;
+      saveState(); renderProfile(); closeModal('profileModal'); showToast('Perfil guardado en localStorage.', 'success');
+    }
+
+    function renderGradientPicker(selectedId) {
+      document.getElementById('accGradientInput').value = selectedId;
+      document.getElementById('gradientPicker').innerHTML = CARD_GRADIENTS.map(g => `
+        <button type="button" onclick="renderGradientPicker('${g.id}')" class="h-10 rounded-xl cursor-pointer ${g.id === selectedId ? 'ring-2 ring-offset-2 ring-indigo-600 scale-105' : 'opacity-80'}" style="background:${g.css};">
+          ${g.id === selectedId ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+        </button>
+      `).join('');
+    }
+
+    function toggleAccountFields() {
+      const t = document.getElementById('accTypeInput').value;
+      document.getElementById('accCreditFields').classList.toggle('hidden', t !== 'CREDIT');
+      document.getElementById('accBalanceFields').classList.toggle('hidden', !(t === 'DEBIT' || t === 'SAVINGS'));
+      document.getElementById('accGoalWrap').classList.toggle('hidden', t !== 'SAVINGS');
+      document.getElementById('accLoanFields').classList.toggle('hidden', t !== 'LOAN');
+    }
+
+    function openAccountModal(accId = null) {
+      const isEdit = Boolean(accId);
+      document.getElementById('accountModalTitle').textContent = isEdit ? 'Editar Cuenta' : 'Nueva Cuenta';
+      if (isEdit) {
+        const a = getAccount(accId); if (!a) return;
+        document.getElementById('accIdInput').value = a.id; document.getElementById('accTypeInput').value = a.type;
+        document.getElementById('accNameInput').value = a.name; document.getElementById('accInstitutionInput').value = a.institution || '';
+        document.getElementById('accLimitInput').value = a.limit || ''; document.getElementById('accCutoffInput').value = a.cutoffDay || 15;
+        document.getElementById('accPaydayInput').value = a.payday || 5; document.getElementById('accBalanceInput').value = a.balance || 0;
+        document.getElementById('accGoalInput').value = a.goal || ''; document.getElementById('accLoanAmountInput').value = a.totalAmount || '';
+        document.getElementById('accLoanRateInput').value = a.monthlyRate || 0; document.getElementById('accLoanMonthsInput').value = a.months || 12;
+        document.getElementById('accLoanPaidInput').value = a.paidMonths || 0; document.getElementById('accLoanPaydayInput').value = a.payday || 15;
+        renderGradientPicker(a.gradientId || 'bbva');
+      } else {
+        document.getElementById('accIdInput').value = ''; document.getElementById('accTypeInput').value = 'CREDIT';
+        document.getElementById('accNameInput').value = ''; document.getElementById('accInstitutionInput').value = '';
+        document.getElementById('accLimitInput').value = ''; document.getElementById('accBalanceInput').value = '0';
+        document.getElementById('accGoalInput').value = ''; document.getElementById('accLoanAmountInput').value = '';
+        renderGradientPicker('obsidian');
+      }
+      toggleAccountFields(); openModal('accountModal');
+    }
+
+    function saveAccount(e) {
+      e.preventDefault();
+      const id = document.getElementById('accIdInput').value, type = document.getElementById('accTypeInput').value;
+      const data = { id: id || ('a_' + Date.now()), type, name: document.getElementById('accNameInput').value.trim(), institution: document.getElementById('accInstitutionInput').value.trim(), gradientId: document.getElementById('accGradientInput').value || 'bbva' };
+      if (type === 'CREDIT') { data.limit = parseFloat(document.getElementById('accLimitInput').value) || 0; data.cutoffDay = parseInt(document.getElementById('accCutoffInput').value, 10) || 15; data.payday = parseInt(document.getElementById('accPaydayInput').value, 10) || 5; }
+      else if (type === 'DEBIT' || type === 'SAVINGS') { data.balance = parseFloat(document.getElementById('accBalanceInput').value) || 0; if (type === 'SAVINGS') data.goal = parseFloat(document.getElementById('accGoalInput').value) || 0; }
+      else if (type === 'LOAN') { data.totalAmount = parseFloat(document.getElementById('accLoanAmountInput').value) || 0; data.monthlyRate = parseFloat(document.getElementById('accLoanRateInput').value) || 0; data.months = Math.max(1, parseInt(document.getElementById('accLoanMonthsInput').value, 10) || 12); data.paidMonths = Math.min(data.months, Math.max(0, parseInt(document.getElementById('accLoanPaidInput').value, 10) || 0)); data.payday = parseInt(document.getElementById('accLoanPaydayInput').value, 10) || 15; }
+      if (id) { const idx = state.accounts.findIndex(a => a.id === id); if (idx !== -1) state.accounts[idx] = data; } else state.accounts.push(data);
+      saveState(); renderAll(); closeModal('accountModal'); showToast('Cuenta guardada.', 'success');
+    }
+
+    function confirmDeleteAccount(accId) {
+      const a = getAccount(accId); if (!a) return;
+      showConfirm('Eliminar cuenta', `¿Seguro que deseas eliminar "${a.name}" y sus movimientos asociados?`, () => {
+        state.accounts = state.accounts.filter(x => x.id !== accId);
+        state.transactions = state.transactions.filter(t => t.accountId !== accId && t.toAccountId !== accId);
+        saveState(); renderAll(); showToast('Cuenta eliminada.', 'info');
+      });
+    }
+
+    function setTxType(type) {
+      document.getElementById('txTypeInput').value = type;
+      const isExp = type === 'EXPENSE', isInc = type === 'INCOME', isTrans = type === 'TRANSFER';
+
+      document.getElementById('btnTxExpense').className = `py-2 rounded-xl text-[11px] font-bold cursor-pointer ${isExp ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600'}`;
+      document.getElementById('btnTxIncome').className = `py-2 rounded-xl text-[11px] font-bold cursor-pointer ${isInc ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600'}`;
+      document.getElementById('btnTxTransfer').className = `py-2 rounded-xl text-[11px] font-bold cursor-pointer ${isTrans ? 'bg-sky-500 text-white shadow-sm' : 'text-slate-600'}`;
+
+      document.getElementById('txAccountLabel').textContent = isTrans ? 'Cuenta origen' : 'Cuenta';
+      document.getElementById('txCategoryWrap').classList.toggle('hidden', isTrans);
+      document.getElementById('txToAccountWrap').classList.toggle('hidden', !isTrans);
+
+      if (!isTrans) {
+        const cats = state.categories.filter(c => c.type === type);
+        document.getElementById('txCategoryInput').innerHTML = cats.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      }
+
+      toggleTxModeVisibility();
+      updateTxPreview();
+    }
+
+    function toggleTxModeVisibility() {
+      const isExp = document.getElementById('txTypeInput').value === 'EXPENSE';
+      const acc = getAccount(document.getElementById('txAccountInput').value);
+      const isCredit = acc && acc.type === 'CREDIT';
+      document.getElementById('txModeSection').classList.toggle('hidden', !(isExp && isCredit));
+      document.getElementById('txPreviewBox').classList.toggle('hidden', !(isExp && isCredit));
+      toggleTxModeFields();
+    }
+
+    function toggleTxModeFields() {
+      const m = document.getElementById('txModeInput').value;
+      document.getElementById('txMsiFields').classList.toggle('hidden', m !== 'MSI');
+      document.getElementById('txMciFields').classList.toggle('hidden', m !== 'MCI');
+      document.getElementById('txUnicaPaidWrap').classList.toggle('hidden', m !== 'UNICA');
+    }
+
+    function updateTxPreview() {
+      const mode = document.getElementById('txModeInput').value;
+      const amount = parseFloat(document.getElementById('txAmountInput').value) || 0;
+      let months = 1, paid = 0, rate = 0;
+      if (mode === 'MSI') { months = parseInt(document.getElementById('txMsiMonthsInput').value, 10) || 12; paid = parseInt(document.getElementById('txMsiPaidInput').value, 10) || 0; }
+      else if (mode === 'MCI') { months = parseInt(document.getElementById('txMciMonthsInput').value, 10) || 12; rate = parseFloat(document.getElementById('txMciRateInput').value) || 0; paid = parseInt(document.getElementById('txMciPaidInput').value, 10) || 0; }
+      else paid = document.getElementById('txUnicaPaidInput').checked ? 1 : 0;
+      const m = calcAmortization(amount, months, paid, rate);
+      document.getElementById('txPreviewMonthly').textContent = formatMXN(m.monthly);
+      document.getElementById('txPreviewRemaining').textContent = `${formatMXN(m.total)} / ${formatMXN(m.remainingAmount)}`;
+    }
+
+    function openTransactionModal(defaultType = 'EXPENSE', txId = null) {
+      if (!state.accounts.length) { showToast('Primero agrega una cuenta.', 'error'); openAccountModal(); return; }
+      const accOptions = state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+      document.getElementById('txAccountInput').innerHTML = accOptions;
+      document.getElementById('txToAccountInput').innerHTML = accOptions;
+      if (state.accounts.length > 1) document.getElementById('txToAccountInput').value = state.accounts[1].id;
+
+      const isEdit = Boolean(txId);
+      document.getElementById('txModalTitle').textContent = isEdit ? 'Editar Movimiento' : 'Nuevo Movimiento';
+      if (isEdit) {
+        const tx = state.transactions.find(t => t.id === txId); if (!tx) return;
+        document.getElementById('txIdInput').value = tx.id;
+        setTxType(tx.txType);
+        document.getElementById('txDescInput').value = tx.description;
+        document.getElementById('txAmountInput').value = tx.amount;
+        document.getElementById('txDateInput').value = tx.date;
+        document.getElementById('txAccountInput').value = tx.accountId;
+        if (tx.txType === 'TRANSFER') document.getElementById('txToAccountInput').value = tx.toAccountId || '';
+        else document.getElementById('txCategoryInput').value = tx.categoryId;
+        document.getElementById('txModeInput').value = tx.mode || 'UNICA';
+        if (tx.mode === 'MSI') { document.getElementById('txMsiMonthsInput').value = tx.months; document.getElementById('txMsiPaidInput').value = tx.paidMonths; }
+        else if (tx.mode === 'MCI') { document.getElementById('txMciMonthsInput').value = tx.months; document.getElementById('txMciRateInput').value = tx.monthlyRate; document.getElementById('txMciPaidInput').value = tx.paidMonths; }
+        else document.getElementById('txUnicaPaidInput').checked = tx.paidMonths >= 1;
+      } else {
+        document.getElementById('txIdInput').value = ''; document.getElementById('txDescInput').value = '';
+        document.getElementById('txAmountInput').value = ''; document.getElementById('txDateInput').value = new Date().toISOString().split('T')[0];
+        document.getElementById('txModeInput').value = 'UNICA'; document.getElementById('txMsiPaidInput').value = '0';
+        document.getElementById('txMciPaidInput').value = '0'; document.getElementById('txUnicaPaidInput').checked = false;
+        setTxType(defaultType);
+      }
+      toggleTxModeVisibility(); updateTxPreview(); openModal('txModal');
+    }
+
+    function applyTxBalanceDelta(tx, sign) {
+      const acc = getAccount(tx.accountId);
+      const toAcc = tx.toAccountId ? getAccount(tx.toAccountId) : null;
+      const amt = (Number(tx.amount) || 0) * sign;
+
+      if (tx.txType === 'TRANSFER') {
+        if (acc && (acc.type === 'DEBIT' || acc.type === 'SAVINGS')) {
+          acc.balance = (Number(acc.balance) || 0) - amt;
+        }
+        if (toAcc && (toAcc.type === 'DEBIT' || toAcc.type === 'SAVINGS')) {
+          toAcc.balance = (Number(toAcc.balance) || 0) + amt;
+        }
+      } else if (acc && (acc.type === 'DEBIT' || acc.type === 'SAVINGS')) {
+        acc.balance = (Number(acc.balance) || 0) + (tx.txType === 'INCOME' ? amt : -amt);
+      }
+    }
+
+    function saveTransaction(e) {
+      e.preventDefault();
+      const id = document.getElementById('txIdInput').value;
+      const txType = document.getElementById('txTypeInput').value;
+      const accountId = document.getElementById('txAccountInput').value;
+      const toAccountId = txType === 'TRANSFER' ? document.getElementById('txToAccountInput').value : null;
+      const acc = getAccount(accountId);
+      const amount = parseFloat(document.getElementById('txAmountInput').value) || 0;
+
+      if (txType === 'TRANSFER' && accountId === toAccountId) {
+        return showToast('La cuenta origen y destino deben ser diferentes.', 'error');
+      }
+
+      let mode = 'UNICA', months = 1, paidMonths = 1, monthlyRate = 0;
+      if (txType === 'EXPENSE' && acc && acc.type === 'CREDIT') {
+        mode = document.getElementById('txModeInput').value;
+        if (mode === 'MSI') { months = parseInt(document.getElementById('txMsiMonthsInput').value, 10) || 12; paidMonths = Math.min(months, Math.max(0, parseInt(document.getElementById('txMsiPaidInput').value, 10) || 0)); }
+        else if (mode === 'MCI') { months = Math.max(2, parseInt(document.getElementById('txMciMonthsInput').value, 10) || 12); monthlyRate = parseFloat(document.getElementById('txMciRateInput').value) || 0; paidMonths = Math.min(months, Math.max(0, parseInt(document.getElementById('txMciPaidInput').value, 10) || 0)); }
+        else paidMonths = document.getElementById('txUnicaPaidInput').checked ? 1 : 0;
+      }
+
+      const data = {
+        id: id || ('t_' + Date.now()),
+        txType, accountId, toAccountId,
+        categoryId: txType === 'TRANSFER' ? null : document.getElementById('txCategoryInput').value,
+        description: document.getElementById('txDescInput').value.trim(),
+        amount, mode, months, paidMonths, monthlyRate,
+        date: document.getElementById('txDateInput').value
+      };
+
+      if (id) {
+        const idx = state.transactions.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          applyTxBalanceDelta(state.transactions[idx], -1);
+          state.transactions[idx] = data;
+          applyTxBalanceDelta(data, 1);
+        }
+      } else {
+        applyTxBalanceDelta(data, 1);
+        state.transactions.push(data);
+      }
+
+      saveState(); renderAll(); closeModal('txModal');
+      showToast(txType === 'TRANSFER' ? 'Transferencia guardada.' : 'Movimiento guardado.', 'success');
+    }
+
+    function confirmDeleteTx(id) {
+      const tx = state.transactions.find(t => t.id === id); if (!tx) return;
+      showConfirm('Eliminar movimiento', `¿Deseas eliminar "${tx.description}" y revertir su saldo?`, () => {
+        applyTxBalanceDelta(tx, -1);
+        state.transactions = state.transactions.filter(t => t.id !== id);
+        saveState(); renderAll(); showToast('Movimiento eliminado y saldo revertido.', 'info');
+      });
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `respaldo_finanzas_samuel_${new Date().toISOString().split('T')[0]}.json`;
+      a.click(); URL.revokeObjectURL(url); showToast('Respaldo JSON descargado.', 'success');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const p = JSON.parse(e.target.result);
+          if (!Array.isArray(p.accounts) || !Array.isArray(p.transactions)) throw new Error();
+          state = {
+            profile: { ...DEFAULT_PROFILE, ...(p.profile || {}) },
+            accounts: p.accounts,
+            categories: Array.isArray(p.categories) && p.categories.length ? p.categories : [...DEFAULT_CATEGORIES],
+            transactions: p.transactions.filter(t => t.txType !== 'CARD_PAYMENT')
+          };
+          saveState(); renderAll(); showToast('Datos importados.', 'success');
+        } catch { showToast('Archivo JSON inválido.', 'error'); }
+      };
+      reader.readAsText(file); event.target.value = '';
+    }
+
+    function confirmResetModal() {
+      document.getElementById('confirmTitle').textContent = 'Reiniciar datos';
+      document.getElementById('confirmMessage').textContent = 'Restaura los ejemplos iniciales o deja la app vacía.';
+      document.getElementById('confirmButtons').innerHTML = `
+        <button onclick="closeModal('confirmModal')" class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Cancelar</button>
+        <button onclick="state.accounts=[];state.transactions=[];saveState();renderAll();closeModal('confirmModal');showToast('Datos borrados.','info')" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Vaciar</button>
+        <button onclick="state=getSampleData();saveState();renderAll();closeModal('confirmModal');showToast('Ejemplos restaurados.','success')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Restaurar</button>
+      `;
+      openModal('confirmModal');
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const btns = document.getElementById('confirmButtons'); btns.innerHTML = '';
+      const c = document.createElement('button'); c.className = 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer'; c.textContent = 'Cancelar'; c.onclick = () => closeModal('confirmModal');
+      const ok = document.createElement('button'); ok.className = 'px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer'; ok.textContent = 'Confirmar'; ok.onclick = () => { closeModal('confirmModal'); onConfirm(); };
+      btns.append(c, ok); openModal('confirmModal');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-slate-900' };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg text-center ${colors[type] || colors.info} sheet-animate`;
+      el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentDateLabel').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+      loadState(); renderAll();
+    });
+  </script>
+</body>
+</html>

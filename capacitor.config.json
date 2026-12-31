@@ -1,0 +1,8 @@
+{
+  "appId": "com.ejemplo.finanzapp",
+  "appName": "FinanzApp",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
